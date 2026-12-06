@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08080f"><title>Login | Bilal Tricks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./auth.css">
+</head>
+<body>
+<header class="topbar"><a class="logo" href="./index.html">BILAL<b>.</b>TRICKS</a><a class="back" href="./index.html">← Back to website</a></header>
+<main class="shell">
+  <div class="eyebrow"><i></i> Bilal Tricks / Member access</div>
+  <h1 id="heading">Welcome <span>back.</span></h1>
+  <p class="sub" id="subheading">Login to your Bilal Tricks account.</p>
+  <div class="tabs" role="tablist" aria-label="Account access">
+    <button class="tab" id="loginTab" type="button" role="tab" aria-selected="true">Login</button>
+    <button class="tab" id="signupTab" type="button" role="tab" aria-selected="false">Create account</button>
+  </div>
+  <form id="authForm">
+    <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="254"></div>
+    <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" placeholder="At least 8 characters" required minlength="8"></div>
+    <button class="btn" id="submitBtn" type="submit">Login →</button>
+  </form>
+  <p class="notice" id="notice" role="status" aria-live="polite" hidden></p>
+  <p class="fine">Your password is handled by Supabase authentication and is never visible in the admin dashboard.</p>
+</main>
+<footer class="foot">© 2026 Bilal Tricks</footer>
+<script type="module">
+import { supabase, isSupabaseConfigured, showMessage, clearMessage } from './auth.js';
+const form=document.getElementById('authForm'), notice=document.getElementById('notice'), submit=document.getElementById('submitBtn');
+const loginTab=document.getElementById('loginTab'), signupTab=document.getElementById('signupTab');
+let mode='login';
+function setMode(next){mode=next;const signup=mode==='signup';loginTab.setAttribute('aria-selected',String(!signup));signupTab.setAttribute('aria-selected',String(signup));document.getElementById('heading').innerHTML=signup?'Create your <span>account.</span>':'Welcome <span>back.</span>';document.getElementById('subheading').textContent=signup?'Sign up to access your Bilal Tricks account.':'Login to your Bilal Tricks account.';submit.textContent=signup?'Create account →':'Login →';document.getElementById('password').autocomplete=signup?'new-password':'current-password';clearMessage(notice)}
+loginTab.addEventListener('click',()=>setMode('login'));signupTab.addEventListener('click',()=>setMode('signup'));
+if(!isSupabaseConfigured){showMessage(notice,'Setup required: add your Supabase project URL and anon key in supabase-config.js, then reload.');submit.disabled=true;}
+form.addEventListener('submit',async e=>{e.preventDefault();if(!supabase)return;clearMessage(notice);submit.disabled=true;submit.textContent=mode==='signup'?'Creating account…':'Logging in…';const email=document.getElementById('email').value.trim().toLowerCase(),password=document.getElementById('password').value;
+ try{
+  if(mode==='signup'){
+   const {data,error}=await supabase.auth.signUp({email,password});if(error)throw error;
+   if(data.session){showMessage(notice,'Account created. You are now logged in.','success');setTimeout(()=>location.href='./index.html',900)}else{showMessage(notice,'Account created. Check your email to confirm your address, then log in.','success')}
+  }else{
+   const {data,error}=await supabase.auth.signInWithPassword({email,password});if(error)throw error;
+   const user=data.user;
+   const {error:logError}=await supabase.from('login_events').insert({user_id:user.id,email:user.email, user_agent:navigator.userAgent.slice(0,300)});
+   if(logError)console.warn('Login activity could not be recorded:',logError.message);
+   location.href='./index.html';
+  }
+ }catch(err){showMessage(notice,err.message||'Something went wrong. Please try again.')}finally{submit.disabled=false;submit.textContent=mode==='signup'?'Create account →':'Login →'}
+});
+</script>
+</body></html>

@@ -82,6 +82,7 @@ nav { display: flex; align-items: center; justify-content: space-between; gap: 1
 .btn.ghost:hover { border-color: var(--fg); background: transparent; }
 .links a.btn { color: #fff; }
 @media (max-width: 640px) { .links a.hide-s { display: none; } }
+@media (max-width: 420px) { nav { align-items: flex-start; flex-wrap: wrap; } .links { gap: 8px; } .links a.btn { padding: 10px 13px; font-size: 13px; } }
 
 /* hero */
 .hero { padding-block: 28px 70px; display: grid; grid-template-columns: 1fr; gap: 26px; }
@@ -197,6 +198,7 @@ footer { border-top: 1px solid var(--line); padding-block: 26px 40px; display: f
     <div class="links">
       <a class="hide-s" href="#services">Services</a>
       <a class="hide-s" href="#paypal">PayPal</a>
+      <a class="btn ghost" href="./login.html">Login</a>
       <a class="btn" href="#contact">Message</a>
     </div>
   </nav>
