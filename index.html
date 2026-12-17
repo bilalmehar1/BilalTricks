@@ -286,6 +286,235 @@ footer { border-top: 1px solid var(--line); padding-block: 26px 40px; display: f
     </div>
   </section>
 
+<!-- ================= BILAL TRICKS FAQ SECTION ================= -->
+<section id="bt-faq">
+  <style>
+    #bt-faq {
+      --faq-red: #ff3b30;
+      --faq-bg: #08080f;
+      --faq-card: #0f0f1a;
+      --faq-line: #24243a;
+      --faq-text: #f2efe9;
+      --faq-muted: #9696a9;
+      padding: 100px 0 80px;
+      width: 100%;
+      font-family: var(--f-body, "Space Grotesk", sans-serif);
+      color: var(--faq-text);
+    }
+    #bt-faq * { box-sizing: border-box; }
+    #bt-faq .faq-container { max-width: 850px; margin: auto; padding: 0 18px; }
+    #bt-faq .faq-heading { margin-bottom: 38px; }
+    #bt-faq .faq-label {
+      color: var(--faq-red);
+      font-family: var(--f-mono, monospace);
+      font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+      display: flex; align-items: center; gap: 10px;
+    }
+    #bt-faq .faq-label::before { content: ""; height: 7px; width: 7px; background: var(--faq-red); display: inline-block; }
+    #bt-faq .faq-heading h2 {
+      font-family: var(--f-display, "Anton", sans-serif);
+      font-size: clamp(48px, 9vw, 82px); line-height: .95;
+      text-transform: uppercase; font-weight: 400; margin: 18px 0 12px;
+    }
+    #bt-faq .faq-heading h2 span { color: var(--faq-red); }
+    #bt-faq .faq-heading p { color: var(--faq-muted); font-size: 15px; margin: 0; line-height: 1.7; }
+    #bt-faq .faq-list { display: flex; flex-direction: column; gap: 12px; }
+    #bt-faq .faq-item {
+      background: var(--faq-card); border: 1px solid var(--faq-line);
+      border-radius: 12px; overflow: hidden;
+      transition: border-color .25s, background .25s;
+    }
+    #bt-faq .faq-item.active { border-color: rgba(255,59,48,.65); background: #11111c; }
+    #bt-faq .faq-question {
+      width: 100%; min-height: 72px; padding: 19px 21px;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      background: transparent; border: none; color: var(--faq-text);
+      text-align: left; font-family: inherit; font-size: 16px; font-weight: 700;
+      cursor: pointer; -webkit-tap-highlight-color: transparent;
+    }
+    #bt-faq .faq-question:hover { color: #fff; }
+    #bt-faq .faq-number { color: var(--faq-red); font-family: var(--f-mono, monospace); font-size: 12px; margin-right: 10px; flex-shrink: 0; }
+    #bt-faq .faq-question-text { flex: 1; }
+    #bt-faq .faq-icon {
+      width: 29px; height: 29px; min-width: 29px; border-radius: 50%;
+      border: 1px solid var(--faq-line); display: grid; place-items: center;
+      color: var(--faq-red); font-size: 20px; font-weight: 400;
+      transition: transform .3s, background .3s;
+    }
+    #bt-faq .faq-item.active .faq-icon { transform: rotate(45deg); background: rgba(255,59,48,.12); border-color: var(--faq-red); }
+    #bt-faq .faq-answer { max-height: 0; overflow: hidden; transition: max-height .4s ease; }
+    #bt-faq .faq-answer-inner { padding: 0 22px 22px 51px; color: var(--faq-muted); font-size: 14px; line-height: 1.8; }
+    #bt-faq .faq-answer-inner strong { color: var(--faq-red); font-weight: 600; }
+    #bt-faq .faq-contact {
+      margin-top: 35px; padding: 35px 25px; border-radius: 14px;
+      border: 1px solid rgba(255,59,48,.4);
+      background: radial-gradient(circle at 100% 0%, rgba(255,59,48,.14), transparent 55%), var(--faq-card);
+      text-align: center;
+    }
+    #bt-faq .faq-contact .contact-icon {
+      width: 48px; height: 48px; margin: 0 auto 15px; display: grid; place-items: center;
+      background: rgba(255,59,48,.12); border: 1px solid rgba(255,59,48,.35);
+      border-radius: 50%; color: var(--faq-red); font-size: 23px;
+    }
+    #bt-faq .faq-contact h3 {
+      font-family: var(--f-display, "Anton", sans-serif);
+      font-size: clamp(30px, 6vw, 43px); font-weight: 400;
+      text-transform: uppercase; margin: 0 0 8px;
+    }
+    #bt-faq .faq-contact p { color: var(--faq-muted); font-size: 14px; margin: 0 0 22px; }
+    #bt-faq .faq-contact a {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 14px 25px; border-radius: 6px; background: var(--faq-red);
+      color: #fff; text-decoration: none; font-size: 14px; font-weight: 700;
+      transition: transform .2s, background .2s;
+    }
+    #bt-faq .faq-contact a:hover { background: #ff554b; transform: translateY(-3px); }
+    #bt-faq .faq-contact a svg { width: 18px; height: 18px; fill: currentColor; }
+    #bt-faq .faq-footer-note {
+      text-align: center; margin-top: 25px; color: #626276;
+      font-family: var(--f-mono, monospace); font-size: 10px;
+      letter-spacing: 2px; text-transform: uppercase;
+    }
+    @media (max-width: 600px) {
+      #bt-faq { padding: 75px 0 55px; }
+      #bt-faq .faq-container { padding: 0 14px; }
+      #bt-faq .faq-heading { margin-bottom: 28px; }
+      #bt-faq .faq-question { min-height: 68px; padding: 16px 14px; font-size: 14px; gap: 10px; }
+      #bt-faq .faq-number { margin-right: 3px; }
+      #bt-faq .faq-answer-inner { padding: 0 16px 19px 39px; font-size: 13px; }
+      #bt-faq .faq-contact { padding: 30px 17px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #bt-faq *, #bt-faq *::before, #bt-faq *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+
+  <div class="faq-container">
+    <div class="faq-heading">
+      <div class="faq-label">HELP CENTER / FAQ</div>
+      <h2>GOT <span>QUESTIONS?</span></h2>
+      <p>Everything you need to know about Bilal Tricks services.</p>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          <span class="faq-number">01</span>
+          <span class="faq-question-text">How do I pay?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            We accept <strong>JazzCash, EasyPaisa and NayaPay.</strong>
+            Payment details are shared once the deal is confirmed.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          <span class="faq-number">02</span>
+          <span class="faq-question-text">How long does it take to get my account?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            Usually within a short time after payment. If an account is
+            not ready, you will be told in advance.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          <span class="faq-number">03</span>
+          <span class="faq-question-text">Do you offer a guarantee?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            All terms are explained clearly before the deal.
+            <strong>What is promised is what you get</strong> —
+            no hidden charges.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          <span class="faq-number">04</span>
+          <span class="faq-question-text">How much do you charge to fix TikTok issues?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            Some cases are free, some are paid. Share your issue and
+            the price will be confirmed before starting.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          <span class="faq-number">05</span>
+          <span class="faq-question-text">How does the PayPal service work?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            Send your dollars and see the estimated PKR on this website.
+            <strong>Bilal confirms the final amount.</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-contact">
+      <div class="contact-icon">?</div>
+      <h3>STILL HAVE A QUESTION?</h3>
+      <p>Can't find what you're looking for? Let's talk directly.</p>
+      <a href="https://wa.me/923298396162" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.87 11.87 0 0 0 12.05 0C5.46 0 .1 5.35.1 11.94c0 2.1.55 4.16 1.6 5.98L0 24l6.25-1.64a11.93 11.93 0 0 0 5.79 1.48h.01c6.58 0 11.94-5.35 11.95-11.94a11.87 11.87 0 0 0-3.48-8.42ZM12.05 21.8a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.23-.37a9.86 9.86 0 0 1-1.51-5.25c0-5.48 4.46-9.94 9.94-9.94a9.88 9.88 0 0 1 7.04 2.92 9.88 9.88 0 0 1 2.91 7.04c0 5.48-4.46 9.94-9.94 9.94Zm5.45-7.44c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.78-1.67-2.08-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.08 4.49.71.3 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/></svg>
+        Message Bilal
+      </a>
+    </div>
+
+    <div class="faq-footer-note">BILAL TRICKS · YOUR QUESTIONS, ANSWERED.</div>
+  </div>
+
+  <script>
+    (function () {
+      const faq = document.querySelector('#bt-faq');
+      if (!faq) return;
+      const items = faq.querySelectorAll('.faq-item');
+      items.forEach(function (item) {
+        const button = item.querySelector('.faq-question');
+        const answer = item.querySelector('.faq-answer');
+        button.addEventListener('click', function () {
+          const isOpen = item.classList.contains('active');
+          items.forEach(function (otherItem) {
+            otherItem.classList.remove('active');
+            const otherButton = otherItem.querySelector('.faq-question');
+            const otherAnswer = otherItem.querySelector('.faq-answer');
+            otherButton.setAttribute('aria-expanded', 'false');
+            otherAnswer.style.maxHeight = null;
+          });
+          if (!isOpen) {
+            item.classList.add('active');
+            button.setAttribute('aria-expanded', 'true');
+            answer.style.maxHeight = answer.scrollHeight + 'px';
+          }
+        });
+      });
+      window.addEventListener('resize', function () {
+        const activeAnswer = faq.querySelector('.faq-item.active .faq-answer');
+        if (activeAnswer) activeAnswer.style.maxHeight = activeAnswer.scrollHeight + 'px';
+      });
+    })();
+  </script>
+</section>
+<!-- ================= END BILAL TRICKS FAQ ================= -->
+
   <section class="contact" id="contact">
     <div class="mono" data-build>Ready when you are</div>
     <h2 data-build>Let's make<br>a <em>deal.</em></h2>
