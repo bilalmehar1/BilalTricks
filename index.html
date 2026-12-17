@@ -692,5 +692,80 @@ var CONTACT = { whatsapp: "https://wa.me/923298396162" };
   }, 1000);
 })();
 </script>
+<!-- ================= BILAL TRICKS CUSTOM CURSOR ================= -->
+<style>
+  @media (pointer: fine) and (hover: hover) {
+    html, body, body * { cursor: none !important; }
+    input, textarea, [contenteditable="true"] { cursor: text !important; }
+    #bt-custom-cursor {
+      position: fixed; top: 0; left: 0;
+      width: 36px; height: 36px;
+      border: 2px solid #ff3b30; border-radius: 50%;
+      pointer-events: none; z-index: 2147483647;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 8px rgba(255,59,48,.75), 0 0 18px rgba(255,59,48,.45), 0 0 32px rgba(255,59,48,.2);
+      background: transparent;
+      transition: width .25s ease, height .25s ease, background .25s ease, box-shadow .25s ease, border-color .25s ease;
+      will-change: transform;
+    }
+    #bt-cursor-dot {
+      position: fixed; top: 0; left: 0;
+      width: 6px; height: 6px; border-radius: 50%;
+      background: #fff; pointer-events: none; z-index: 2147483647;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 5px #fff, 0 0 12px rgba(255,59,48,.9);
+      will-change: transform;
+    }
+    #bt-custom-cursor.bt-hover {
+      width: 58px; height: 58px;
+      background: rgba(255,59,48,.13); border-color: #ff554b;
+      box-shadow: 0 0 12px rgba(255,59,48,.9), 0 0 28px rgba(255,59,48,.65), 0 0 50px rgba(255,59,48,.3);
+    }
+    #bt-custom-cursor.bt-click { background: rgba(255,59,48,.3); }
+  }
+</style>
+<script>
+(function () {
+  const mouseDevice = window.matchMedia('(pointer: fine) and (hover: hover)');
+  if (!mouseDevice.matches) return;
+  const ring = document.createElement('div');
+  ring.id = 'bt-custom-cursor';
+  const dot = document.createElement('div');
+  dot.id = 'bt-cursor-dot';
+  document.body.appendChild(ring);
+  document.body.appendChild(dot);
+  let mouseX = -100, mouseY = -100, ringX = -100, ringY = -100, animationFrame;
+  document.addEventListener('mousemove', function (e) {
+    mouseX = e.clientX; mouseY = e.clientY;
+    dot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
+    ring.style.opacity = '1'; dot.style.opacity = '1';
+  });
+  function animateCursor() {
+    ringX += (mouseX - ringX) * 0.16;
+    ringY += (mouseY - ringY) * 0.16;
+    ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
+    animationFrame = requestAnimationFrame(animateCursor);
+  }
+  ring.style.opacity = '0'; dot.style.opacity = '0';
+  animateCursor();
+  const interactiveElements = ['a','button','input','textarea','select','label','[role="button"]','.faq-question','.faq-item','[onclick]','[contenteditable="true"]'].join(',');
+  document.addEventListener('mouseover', function (e) {
+    if (e.target.closest(interactiveElements)) ring.classList.add('bt-hover');
+  });
+  document.addEventListener('mouseout', function (e) {
+    if (e.target.closest(interactiveElements) && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest(interactiveElements))) {
+      ring.classList.remove('bt-hover');
+    }
+  });
+  document.addEventListener('mousedown', function () { ring.classList.add('bt-click'); });
+  document.addEventListener('mouseup', function () { ring.classList.remove('bt-click'); });
+  document.addEventListener('mouseleave', function () { ring.style.opacity = '0'; dot.style.opacity = '0'; });
+  document.addEventListener('mouseenter', function () { ring.style.opacity = '1'; dot.style.opacity = '1'; });
+  mouseDevice.addEventListener('change', function (e) {
+    if (!e.matches) { cancelAnimationFrame(animationFrame); ring.remove(); dot.remove(); }
+  });
+})();
+</script>
+<!-- ================= END CUSTOM CURSOR ================= -->
 </body>
 </html>
