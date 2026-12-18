@@ -692,80 +692,81 @@ var CONTACT = { whatsapp: "https://wa.me/923298396162" };
   }, 1000);
 })();
 </script>
-<!-- ================= BILAL TRICKS CUSTOM CURSOR ================= -->
+<!-- Bilal Tricks - 3D Double Arrow Custom Cursor -->
 <style>
-  @media (pointer: fine) and (hover: hover) {
+  @media (pointer: fine) {
     html, body, body * { cursor: none !important; }
     input, textarea, [contenteditable="true"] { cursor: text !important; }
-    #bt-custom-cursor {
+    #bilal-custom-cursor {
       position: fixed; top: 0; left: 0;
-      width: 36px; height: 36px;
-      border: 2px solid #ff3b30; border-radius: 50%;
-      pointer-events: none; z-index: 2147483647;
-      transform: translate(-50%, -50%);
-      box-shadow: 0 0 8px rgba(255,59,48,.75), 0 0 18px rgba(255,59,48,.45), 0 0 32px rgba(255,59,48,.2);
-      background: transparent;
-      transition: width .25s ease, height .25s ease, background .25s ease, box-shadow .25s ease, border-color .25s ease;
-      will-change: transform;
+      width: 26px; height: 34px;
+      z-index: 2147483647; pointer-events: none;
+      opacity: 0; transform: translate3d(0,0,0);
+      will-change: transform; transition: opacity .15s ease;
     }
-    #bt-cursor-dot {
-      position: fixed; top: 0; left: 0;
-      width: 6px; height: 6px; border-radius: 50%;
-      background: #fff; pointer-events: none; z-index: 2147483647;
-      transform: translate(-50%, -50%);
-      box-shadow: 0 0 5px #fff, 0 0 12px rgba(255,59,48,.9);
-      will-change: transform;
+    #bilal-custom-cursor.visible { opacity: 1; }
+    #bilal-custom-cursor svg {
+      position: absolute; top: 0; left: 0;
+      width: 26px; height: 34px;
+      overflow: visible; pointer-events: none;
     }
-    #bt-custom-cursor.bt-hover {
-      width: 58px; height: 58px;
-      background: rgba(255,59,48,.13); border-color: #ff554b;
-      box-shadow: 0 0 12px rgba(255,59,48,.9), 0 0 28px rgba(255,59,48,.65), 0 0 50px rgba(255,59,48,.3);
+    #bilal-cursor-shadow {
+      transform: translate(7px,7px);
+      transition: transform .18s ease;
+      filter: drop-shadow(0 2px 4px rgba(255,59,48,.35));
     }
-    #bt-custom-cursor.bt-click { background: rgba(255,59,48,.3); }
+    #bilal-cursor-main {
+      filter: drop-shadow(0 0 3px #ff3b30) drop-shadow(0 0 7px rgba(255,59,48,.55));
+      transition: filter .18s ease;
+    }
+    #bilal-custom-cursor.hovering #bilal-cursor-shadow { transform: translate(10px,10px); }
+    #bilal-custom-cursor.hovering #bilal-cursor-main {
+      filter: drop-shadow(0 0 5px #ff3b30) drop-shadow(0 0 12px rgba(255,59,48,.9)) drop-shadow(0 0 20px rgba(255,59,48,.45));
+    }
+    #bilal-custom-cursor.pressed #bilal-cursor-shadow { transform: translate(3px,3px); }
+    #bilal-custom-cursor.pressed #bilal-cursor-main {
+      filter: drop-shadow(0 0 2px #ff3b30) drop-shadow(0 0 4px rgba(255,59,48,.5));
+    }
   }
+  @media (pointer: coarse) { #bilal-custom-cursor { display: none !important; } }
 </style>
+
+<div id="bilal-custom-cursor" aria-hidden="true">
+  <svg id="bilal-cursor-shadow" viewBox="0 0 32 42" fill="none">
+    <path d="M2 1 L2 31 L10 23 L17 38 L23 35 L16 20 L28 20 Z" fill="#8f1717" stroke="#ff3b30" stroke-width="1.5" stroke-linejoin="round"/>
+  </svg>
+  <svg id="bilal-cursor-main" viewBox="0 0 32 42" fill="none">
+    <path d="M2 1 L2 31 L10 23 L17 38 L23 35 L16 20 L28 20 Z" fill="#ffffff" stroke="#ff3b30" stroke-width="1.6" stroke-linejoin="round"/>
+  </svg>
+</div>
+
 <script>
-(function () {
-  const mouseDevice = window.matchMedia('(pointer: fine) and (hover: hover)');
-  if (!mouseDevice.matches) return;
-  const ring = document.createElement('div');
-  ring.id = 'bt-custom-cursor';
-  const dot = document.createElement('div');
-  dot.id = 'bt-cursor-dot';
-  document.body.appendChild(ring);
-  document.body.appendChild(dot);
-  let mouseX = -100, mouseY = -100, ringX = -100, ringY = -100, animationFrame;
-  document.addEventListener('mousemove', function (e) {
+(() => {
+  const cursor = document.getElementById("bilal-custom-cursor");
+  if (!window.matchMedia("(pointer: fine)").matches) return;
+  let mouseX = -100, mouseY = -100, currentX = -100, currentY = -100;
+  const interactiveSelector = ["a","button","input","textarea","select","[role='button']","[role='link']","summary",".faq-question",".faq-item",".accordion-button","[data-faq]"].join(",");
+  document.addEventListener("mousemove", (e) => {
     mouseX = e.clientX; mouseY = e.clientY;
-    dot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
-    ring.style.opacity = '1'; dot.style.opacity = '1';
-  });
+    cursor.classList.add("visible");
+    cursor.classList.toggle("hovering", !!e.target.closest(interactiveSelector));
+  }, { passive: true });
   function animateCursor() {
-    ringX += (mouseX - ringX) * 0.16;
-    ringY += (mouseY - ringY) * 0.16;
-    ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
-    animationFrame = requestAnimationFrame(animateCursor);
+    currentX += (mouseX - currentX) * 0.28;
+    currentY += (mouseY - currentY) * 0.28;
+    cursor.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+    requestAnimationFrame(animateCursor);
   }
-  ring.style.opacity = '0'; dot.style.opacity = '0';
   animateCursor();
-  const interactiveElements = ['a','button','input','textarea','select','label','[role="button"]','.faq-question','.faq-item','[onclick]','[contenteditable="true"]'].join(',');
-  document.addEventListener('mouseover', function (e) {
-    if (e.target.closest(interactiveElements)) ring.classList.add('bt-hover');
-  });
-  document.addEventListener('mouseout', function (e) {
-    if (e.target.closest(interactiveElements) && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest(interactiveElements))) {
-      ring.classList.remove('bt-hover');
-    }
-  });
-  document.addEventListener('mousedown', function () { ring.classList.add('bt-click'); });
-  document.addEventListener('mouseup', function () { ring.classList.remove('bt-click'); });
-  document.addEventListener('mouseleave', function () { ring.style.opacity = '0'; dot.style.opacity = '0'; });
-  document.addEventListener('mouseenter', function () { ring.style.opacity = '1'; dot.style.opacity = '1'; });
-  mouseDevice.addEventListener('change', function (e) {
-    if (!e.matches) { cancelAnimationFrame(animationFrame); ring.remove(); dot.remove(); }
+  document.addEventListener("mousedown", () => cursor.classList.add("pressed"));
+  document.addEventListener("mouseup", () => cursor.classList.remove("pressed"));
+  document.addEventListener("mouseleave", () => cursor.classList.remove("visible"));
+  document.addEventListener("mouseenter", () => cursor.classList.add("visible"));
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) cursor.classList.remove("visible");
   });
 })();
 </script>
-<!-- ================= END CUSTOM CURSOR ================= -->
+<!-- END 3D Double Arrow Custom Cursor -->
 </body>
 </html>
