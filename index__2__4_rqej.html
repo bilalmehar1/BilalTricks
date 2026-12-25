@@ -881,5 +881,18 @@ var CONTACT = { whatsapp: "https://wa.me/923298396162" };
  });
 })();
 </script>
+<!-- Visitor counter (invisible, no design change) -->
+<script>
+(function(){try{
+  if(location.hostname!=='bilalmehar1.github.io'||location.pathname.indexOf('/BilalTricks')!==0)return;
+  if(sessionStorage.getItem('bt_visit_counted'))return;
+  sessionStorage.setItem('bt_visit_counted','1');
+  fetch('https://mgcemzgeixjbdysmoood.supabase.co/rest/v1/page_views',{
+    method:'POST',keepalive:true,
+    headers:{'apikey':'sb_publishable_A50DUjqTBM1ePod4fJAr2w_pjf27rkX','Authorization':'Bearer sb_publishable_A50DUjqTBM1ePod4fJAr2w_pjf27rkX','Content-Type':'application/json','Prefer':'return=minimal'},
+    body:JSON.stringify({path:location.pathname})
+  }).catch(function(){});
+}catch(e){}})();
+</script>
 </body>
 </html>
