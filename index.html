@@ -188,6 +188,60 @@ footer { border-top: 1px solid var(--line); padding-block: 26px 40px; display: f
   html { scroll-behavior: auto; }
   #layer { display: none; }
 }
+
+/* Social Media Tools cards transferred from the supplied demo; isolated to this section. */
+#social-tools .st-head { max-width: 760px; margin-bottom: 40px; }
+#social-tools .st-head > div { color: var(--red); }
+#social-tools .st-head p { color: var(--muted); margin: 18px 0 0; max-width: 58ch; }
+#social-tools .st-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px; margin-top: 20px;
+}
+#social-tools .st-card {
+  background: linear-gradient(160deg, #171722, #101018);
+  border: 1px solid #2c2c39; border-radius: 14px; overflow: hidden;
+  display: flex; flex-direction: column; min-width: 0; padding: 0; gap: 0;
+}
+#social-tools .st-pic { position: relative; }
+#social-tools .st-pic svg { display: block; width: 100%; height: auto; }
+#social-tools .st-tag {
+  position: absolute; top: 10px; left: 10px; z-index: 2;
+  background: var(--red); color: #fff; font: 800 10px var(--f-body);
+  padding: 5px 8px; border-radius: 6px; border: 0;
+}
+#social-tools .st-body {
+  padding: 16px; display: flex; flex-direction: column; flex: 1; gap: 0;
+}
+#social-tools .st-cat {
+  color: #ff716a; font-size: 10px; font-weight: 800;
+  letter-spacing: 1px; text-transform: uppercase;
+}
+#social-tools .st-body h3 {
+  font-family: var(--f-body); font-weight: 700; font-size: 16px;
+  text-transform: none; letter-spacing: 0; margin: 7px 0 6px;
+}
+#social-tools .st-body p {
+  color: var(--muted); font-size: 13px; line-height: 1.55;
+  margin: 0; flex: 1;
+}
+#social-tools .st-price { font-size: 24px; font-weight: 900; margin: 12px 0; color: var(--fg); }
+#social-tools .st-buy {
+  display: block; text-align: center; background: var(--red); color: #fff;
+  text-decoration: none; font-weight: 800; border-radius: 8px;
+  padding: 11px 10px; font-size: 13px; transition: transform .15s, background .15s;
+}
+#social-tools .st-buy:hover { transform: translateY(-2px); background: #ff5446; }
+#social-tools .st-buy.sold { background: #34343e; color: #aaa; pointer-events: none; }
+@media (min-width: 900px) { #social-tools .st-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 520px) {
+  #social-tools .st-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  #social-tools .st-body { padding: 12px; }
+  #social-tools .st-body h3 { font-size: 14px; }
+  #social-tools .st-body p { font-size: 12px; }
+  #social-tools .st-price { font-size: 20px; }
+  #social-tools .st-buy { font-size: 11px; padding: 10px 6px; }
+}
+
 </style>
 
 </head>
@@ -197,10 +251,11 @@ footer { border-top: 1px solid var(--line); padding-block: 26px 40px; display: f
     <a class="logo" href="#top">BILAL<b>.</b>TRICKS</a>
     <div class="links">
       <a class="hide-s" href="#services">Services</a>
+      <a class="hide-s" href="#social-tools">Social Tools</a>
       <a class="hide-s" href="#paypal">PayPal</a>
       <a class="btn" href="#contact">Message</a>
     </div>
-  </nav>
+  <button id="bt-menu-btn" aria-label="Menu" aria-expanded="false" style="background:none;border:1px solid #333;color:#fff;font-size:24px;line-height:1;padding:8px 12px;border-radius:10px;cursor:pointer">☰</button></nav>
 
   <header class="hero" id="top">
     <div class="eyebrow mono" data-build><i></i> Account buy &amp; sell <span>/</span> TikTok help</div>
@@ -257,6 +312,36 @@ footer { border-top: 1px solid var(--line); padding-block: 26px 40px; display: f
     </div>
   </section>
 
+  <!-- Social Media Tools: services transferred from the supplied demo -->
+  <section id="social-tools">
+    <div class="st-head">
+      <div class="mono">Digital Services</div>
+      <h2>Social Media Tools Services</h2>
+      <p>Choose a service and order directly on WhatsApp. Availability and details are confirmed before payment.</p>
+    </div>
+<div class="st-grid"><article class="st-card"><div class="st-pic"><span class="st-tag">BEST SELLER</span><svg viewBox="0 0 400 220" role="img" aria-label="Canva Pro"><defs><linearGradient id="g4992" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00C4CC"/><stop offset="1" stop-color="#171722"/></linearGradient></defs><rect width="400" height="220" fill="url(#g4992)"/><circle cx="330" cy="35" r="90" fill="#ffffff" opacity=".14"/><circle cx="55" cy="195" r="70" fill="#000" opacity=".18"/><rect x="150" y="45" width="100" height="100" rx="26" fill="#0b0b12" opacity=".88"/><text x="200" y="112" text-anchor="middle" font-family="Arial" font-weight="800" font-size="44" fill="#00C4CC">C</text><text x="200" y="185" text-anchor="middle" font-family="Arial" font-weight="700" font-size="17" fill="#fff">Canva Pro</text></svg></div><div class="st-body"><span class="st-cat">Design</span><h3>Canva Pro</h3><p>Premium design tools for everyday creative work.</p><div class="st-price">Rs 200</div><a class="st-buy" target="_blank" rel="noopener" href="https://wa.me/923298396162?text=Assalam-o-Alaikum%2C%20I%20want%20to%20order%3A%20Canva%20Pro.%20Website%20price%3A%20Rs%20200.%20Please%20confirm%20availability%20and%20details.">Order on WhatsApp ↗</a></div></article>
+<article class="st-card"><div class="st-pic"><svg viewBox="0 0 400 220" role="img" aria-label="150+ Mega Courses Bundle"><defs><linearGradient id="g99104" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A435F0"/><stop offset="1" stop-color="#171722"/></linearGradient></defs><rect width="400" height="220" fill="url(#g99104)"/><circle cx="330" cy="35" r="90" fill="#ffffff" opacity=".14"/><circle cx="55" cy="195" r="70" fill="#000" opacity=".18"/><rect x="150" y="45" width="100" height="100" rx="26" fill="#0b0b12" opacity=".88"/><text x="200" y="112" text-anchor="middle" font-family="Arial" font-weight="800" font-size="34" fill="#A435F0">150+</text><text x="200" y="185" text-anchor="middle" font-family="Arial" font-weight="700" font-size="17" fill="#fff">150+ Mega Courses Bundle</text></svg></div><div class="st-body"><span class="st-cat">Learning</span><h3>150+ Mega Courses Bundle</h3><p>A large collection of courses for self-paced learning.</p><div class="st-price">Rs 599</div><a class="st-buy" target="_blank" rel="noopener" href="https://wa.me/923298396162?text=Assalam-o-Alaikum%2C%20I%20want%20to%20order%3A%20150%2B%20Mega%20Courses%20Bundle.%20Website%20price%3A%20Rs%20599.%20Please%20confirm%20availability%20and%20details.">Order on WhatsApp ↗</a></div></article>
+<article class="st-card"><div class="st-pic"><svg viewBox="0 0 400 220" role="img" aria-label="Muse AI"><defs><linearGradient id="g55089" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C5CFF"/><stop offset="1" stop-color="#171722"/></linearGradient></defs><rect width="400" height="220" fill="url(#g55089)"/><circle cx="330" cy="35" r="90" fill="#ffffff" opacity=".14"/><circle cx="55" cy="195" r="70" fill="#000" opacity=".18"/><rect x="150" y="45" width="100" height="100" rx="26" fill="#0b0b12" opacity=".88"/><text x="200" y="112" text-anchor="middle" font-family="Arial" font-weight="800" font-size="44" fill="#7C5CFF">M</text><text x="200" y="185" text-anchor="middle" font-family="Arial" font-weight="700" font-size="17" fill="#fff">Muse AI</text></svg></div><div class="st-body"><span class="st-cat">AI Video</span><h3>Muse AI</h3><p>AI video creation access. Confirm plan and token details.</p><div class="st-price">Rs 599</div><a class="st-buy" target="_blank" rel="noopener" href="https://wa.me/923298396162?text=Assalam-o-Alaikum%2C%20I%20want%20to%20order%3A%20Muse%20AI.%20Website%20price%3A%20Rs%20599.%20Please%20confirm%20availability%20and%20details.">Order on WhatsApp ↗</a></div></article>
+<article class="st-card"><div class="st-pic"><svg viewBox="0 0 400 220" role="img" aria-label="Veo 3 Ultra · 45K Credits"><defs><linearGradient id="g85227" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4285F4"/><stop offset="1" stop-color="#171722"/></linearGradient></defs><rect width="400" height="220" fill="url(#g85227)"/><circle cx="330" cy="35" r="90" fill="#ffffff" opacity=".14"/><circle cx="55" cy="195" r="70" fill="#000" opacity=".18"/><rect x="150" y="45" width="100" height="100" rx="26" fill="#0b0b12" opacity=".88"/><text x="200" y="112" text-anchor="middle" font-family="Arial" font-weight="800" font-size="44" fill="#4285F4">V3</text><text x="200" y="185" text-anchor="middle" font-family="Arial" font-weight="700" font-size="17" fill="#fff">Veo 3 Ultra</text></svg></div><div class="st-body"><span class="st-cat">AI Video</span><h3>Veo 3 Ultra · 45K Credits</h3><p>AI video generation package. 25-day warranty stated by source.</p><div class="st-price">Rs 2,399</div><a class="st-buy" target="_blank" rel="noopener" href="https://wa.me/923298396162?text=Assalam-o-Alaikum%2C%20I%20want%20to%20order%3A%20Veo%203%20Ultra%20%C2%B7%2045K%20Credits.%20Website%20price%3A%20Rs%202%2C399.%20Please%20confirm%20availability%20and%20details.">Order on WhatsApp ↗</a></div></article>
+<article class="st-card"><div class="st-pic"><svg viewBox="0 0 400 220" role="img" aria-label="Spotify Premium · 2 Months"><defs><linearGradient id="g59909" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1ED760"/><stop offset="1" stop-color="#171722"/></linearGradient></defs><rect width="400" height="220" fill="url(#g59909)"/><circle cx="330" cy="35" r="90" fill="#ffffff" opacity=".14"/><circle cx="55" cy="195" r="70" fill="#000" opacity=".18"/><rect x="150" y="45" width="100" height="100" rx="26" fill="#0b0b12" opacity=".88"/><text x="200" y="112" text-anchor="middle" font-family="Arial" font-weight="800" font-size="44" fill="#1ED760">S</text><text x="200" y="185" text-anchor="middle" font-family="Arial" font-weight="700" font-size="17" fill="#fff">Spotify Premium</text></svg></div><div class="st-body"><span class="st-cat">Music</span><h3>Spotify Premium · 2 Months</h3><p>Premium music streaming package.</p><div class="st-price">Rs 719</div><a class="st-buy" target="_blank" rel="noopener" href="https://wa.me/923298396162?text=Assalam-o-Alaikum%2C%20I%20want%20to%20order%3A%20Spotify%20Premium%20%C2%B7%202%20Months.%20Website%20price%3A%20Rs%20719.%20Please%20confirm%20availability%20and%20details.">Order on WhatsApp ↗</a></div></article>
+<article class="st-card"><div class="st-pic"><svg viewBox="0 0 400 220" role="img" aria-label="I Love PDF · 1 Year"><defs><linearGradient id="g36418" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EC1C24"/><stop offset="1" stop-color="#171722"/></linearGradient></defs><rect width="400" height="220" fill="url(#g36418)"/><circle cx="330" cy="35" r="90" fill="#ffffff" opacity=".14"/><circle cx="55" cy="195" r="70" fill="#000" opacity=".18"/><rect x="150" y="45" width="100" height="100" rx="26" fill="#0b0b12" opacity=".88"/><text x="200" y="112" text-anchor="middle" font-family="Arial" font-weight="800" font-size="34" fill="#EC1C24">PDF</text><text x="200" y="185" text-anchor="middle" font-family="Arial" font-weight="700" font-size="17" fill="#fff">I Love PDF</text></svg></div><div class="st-body"><span class="st-cat">PDF Tools</span><h3>I Love PDF · 1 Year</h3><p>One-year plan with 2,000 credits stated by source.</p><div class="st-price">Rs 720</div><a class="st-buy" target="_blank" rel="noopener" href="https://wa.me/923298396162?text=Assalam-o-Alaikum%2C%20I%20want%20to%20order%3A%20I%20Love%20PDF%20%C2%B7%201%20Year.%20Website%20price%3A%20Rs%20720.%20Please%20confirm%20availability%20and%20details.">Order on WhatsApp ↗</a></div></article>
+<article class="st-card"><div class="st-pic"><svg viewBox="0 0 400 220" role="img" aria-label="Leonardo AI"><defs><linearGradient id="g53174" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B24BF3"/><stop offset="1" stop-color="#171722"/></linearGradient></defs><rect width="400" height="220" fill="url(#g53174)"/><circle cx="330" cy="35" r="90" fill="#ffffff" opacity=".14"/><circle cx="55" cy="195" r="70" fill="#000" opacity=".18"/><rect x="150" y="45" width="100" height="100" rx="26" fill="#0b0b12" opacity=".88"/><text x="200" y="112" text-anchor="middle" font-family="Arial" font-weight="800" font-size="44" fill="#B24BF3">L</text><text x="200" y="185" text-anchor="middle" font-family="Arial" font-weight="700" font-size="17" fill="#fff">Leonardo AI</text></svg></div><div class="st-body"><span class="st-cat">AI Art</span><h3>Leonardo AI</h3><p>AI image creation plan with 8,500 credits stated by source.</p><div class="st-price">Rs 1,080</div><a class="st-buy" target="_blank" rel="noopener" href="https://wa.me/923298396162?text=Assalam-o-Alaikum%2C%20I%20want%20to%20order%3A%20Leonardo%20AI.%20Website%20price%3A%20Rs%201%2C080.%20Please%20confirm%20availability%20and%20details.">Order on WhatsApp ↗</a></div></article>
+<article class="st-card"><div class="st-pic"><svg viewBox="0 0 400 220" role="img" aria-label="Outlook Mail"><defs><linearGradient id="g87229" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0078D4"/><stop offset="1" stop-color="#171722"/></linearGradient></defs><rect width="400" height="220" fill="url(#g87229)"/><circle cx="330" cy="35" r="90" fill="#ffffff" opacity=".14"/><circle cx="55" cy="195" r="70" fill="#000" opacity=".18"/><rect x="150" y="45" width="100" height="100" rx="26" fill="#0b0b12" opacity=".88"/><text x="200" y="112" text-anchor="middle" font-family="Arial" font-weight="800" font-size="44" fill="#0078D4">O</text><text x="200" y="185" text-anchor="middle" font-family="Arial" font-weight="700" font-size="17" fill="#fff">Outlook Mail</text></svg></div><div class="st-body"><span class="st-cat">Email</span><h3>Outlook Mail</h3><p>Ready-to-use Outlook mail account. Confirm details first.</p><div class="st-price">Rs 72</div><a class="st-buy" target="_blank" rel="noopener" href="https://wa.me/923298396162?text=Assalam-o-Alaikum%2C%20I%20want%20to%20order%3A%20Outlook%20Mail.%20Website%20price%3A%20Rs%2072.%20Please%20confirm%20availability%20and%20details.">Order on WhatsApp ↗</a></div></article>
+<article class="st-card"><div class="st-pic"><svg viewBox="0 0 400 220" role="img" aria-label="YouTube Premium · 3 Months"><defs><linearGradient id="g75014" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF0033"/><stop offset="1" stop-color="#171722"/></linearGradient></defs><rect width="400" height="220" fill="url(#g75014)"/><circle cx="330" cy="35" r="90" fill="#ffffff" opacity=".14"/><circle cx="55" cy="195" r="70" fill="#000" opacity=".18"/><rect x="150" y="45" width="100" height="100" rx="26" fill="#0b0b12" opacity=".88"/><text x="200" y="112" text-anchor="middle" font-family="Arial" font-weight="800" font-size="44" fill="#FF0033">YT</text><text x="200" y="185" text-anchor="middle" font-family="Arial" font-weight="700" font-size="17" fill="#fff">YouTube Premium</text></svg></div><div class="st-body"><span class="st-cat">Video</span><h3>YouTube Premium · 3 Months</h3><p>Three-month activation package stated by source.</p><div class="st-price">Rs 1,800</div><a class="st-buy" target="_blank" rel="noopener" href="https://wa.me/923298396162?text=Assalam-o-Alaikum%2C%20I%20want%20to%20order%3A%20YouTube%20Premium%20%C2%B7%203%20Months.%20Website%20price%3A%20Rs%201%2C800.%20Please%20confirm%20availability%20and%20details.">Order on WhatsApp ↗</a></div></article>
+<article class="st-card"><div class="st-pic"><svg viewBox="0 0 400 220" role="img" aria-label="TikTok UK Account"><defs><linearGradient id="g49761" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#25F4EE"/><stop offset="1" stop-color="#171722"/></linearGradient></defs><rect width="400" height="220" fill="url(#g49761)"/><circle cx="330" cy="35" r="90" fill="#ffffff" opacity=".14"/><circle cx="55" cy="195" r="70" fill="#000" opacity=".18"/><rect x="150" y="45" width="100" height="100" rx="26" fill="#0b0b12" opacity=".88"/><text x="200" y="112" text-anchor="middle" font-family="Arial" font-weight="800" font-size="44" fill="#25F4EE">TT</text><text x="200" y="185" text-anchor="middle" font-family="Arial" font-weight="700" font-size="17" fill="#fff">TikTok UK Account</text></svg></div><div class="st-body"><span class="st-cat">UK Account</span><h3>TikTok UK Account</h3><p>Fresh UK-based account listing. Confirm region and handover terms.</p><div class="st-price">Rs 960</div><a class="st-buy" target="_blank" rel="noopener" href="https://wa.me/923298396162?text=Assalam-o-Alaikum%2C%20I%20want%20to%20order%3A%20TikTok%20UK%20Account.%20Website%20price%3A%20Rs%20960.%20Please%20confirm%20availability%20and%20details.">Order on WhatsApp ↗</a></div></article>
+<article class="st-card"><div class="st-pic"><svg viewBox="0 0 400 220" role="img" aria-label="VPN Subscription"><defs><linearGradient id="g51181" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6D4AFF"/><stop offset="1" stop-color="#171722"/></linearGradient></defs><rect width="400" height="220" fill="url(#g51181)"/><circle cx="330" cy="35" r="90" fill="#ffffff" opacity=".14"/><circle cx="55" cy="195" r="70" fill="#000" opacity=".18"/><rect x="150" y="45" width="100" height="100" rx="26" fill="#0b0b12" opacity=".88"/><text x="200" y="112" text-anchor="middle" font-family="Arial" font-weight="800" font-size="34" fill="#6D4AFF">VPN</text><text x="200" y="185" text-anchor="middle" font-family="Arial" font-weight="700" font-size="17" fill="#fff">VPN Subscription</text></svg></div><div class="st-body"><span class="st-cat">Privacy</span><h3>VPN Subscription</h3><p>VPN subscription options from one month to one year.</p><div class="st-price">Rs 719</div><a class="st-buy" target="_blank" rel="noopener" href="https://wa.me/923298396162?text=Assalam-o-Alaikum%2C%20I%20want%20to%20order%3A%20VPN%20Subscription.%20Website%20price%3A%20Rs%20719.%20Please%20confirm%20availability%20and%20details.">Order on WhatsApp ↗</a></div></article>
+<article class="st-card"><div class="st-pic"><svg viewBox="0 0 400 220" role="img" aria-label="Netflix · Private Screen"><defs><linearGradient id="g61368" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E50914"/><stop offset="1" stop-color="#171722"/></linearGradient></defs><rect width="400" height="220" fill="url(#g61368)"/><circle cx="330" cy="35" r="90" fill="#ffffff" opacity=".14"/><circle cx="55" cy="195" r="70" fill="#000" opacity=".18"/><rect x="150" y="45" width="100" height="100" rx="26" fill="#0b0b12" opacity=".88"/><text x="200" y="112" text-anchor="middle" font-family="Arial" font-weight="800" font-size="44" fill="#E50914">N</text><text x="200" y="185" text-anchor="middle" font-family="Arial" font-weight="700" font-size="17" fill="#fff">Netflix</text></svg></div><div class="st-body"><span class="st-cat">Streaming</span><h3>Netflix · Private Screen</h3><p>One-month private-screen package stated by source.</p><div class="st-price">Rs 1,079</div><a class="st-buy" target="_blank" rel="noopener" href="https://wa.me/923298396162?text=Assalam-o-Alaikum%2C%20I%20want%20to%20order%3A%20Netflix%20%C2%B7%20Private%20Screen.%20Website%20price%3A%20Rs%201%2C079.%20Please%20confirm%20availability%20and%20details.">Order on WhatsApp ↗</a></div></article>
+<article class="st-card"><div class="st-pic"><svg viewBox="0 0 400 220" role="img" aria-label="Coursera Premium · 1 Year"><defs><linearGradient id="g36582" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0056D2"/><stop offset="1" stop-color="#171722"/></linearGradient></defs><rect width="400" height="220" fill="url(#g36582)"/><circle cx="330" cy="35" r="90" fill="#ffffff" opacity=".14"/><circle cx="55" cy="195" r="70" fill="#000" opacity=".18"/><rect x="150" y="45" width="100" height="100" rx="26" fill="#0b0b12" opacity=".88"/><text x="200" y="112" text-anchor="middle" font-family="Arial" font-weight="800" font-size="44" fill="#0056D2">Co</text><text x="200" y="185" text-anchor="middle" font-family="Arial" font-weight="700" font-size="17" fill="#fff">Coursera Premium</text></svg></div><div class="st-body"><span class="st-cat">Education</span><h3>Coursera Premium · 1 Year</h3><p>One-year learning and certificate plan stated by source.</p><div class="st-price">Rs 3,000</div><a class="st-buy" target="_blank" rel="noopener" href="https://wa.me/923298396162?text=Assalam-o-Alaikum%2C%20I%20want%20to%20order%3A%20Coursera%20Premium%20%C2%B7%201%20Year.%20Website%20price%3A%20Rs%203%2C000.%20Please%20confirm%20availability%20and%20details.">Order on WhatsApp ↗</a></div></article>
+<article class="st-card"><div class="st-pic"><svg viewBox="0 0 400 220" role="img" aria-label="Prime Video · 1 Month"><defs><linearGradient id="g71649" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00A8E1"/><stop offset="1" stop-color="#171722"/></linearGradient></defs><rect width="400" height="220" fill="url(#g71649)"/><circle cx="330" cy="35" r="90" fill="#ffffff" opacity=".14"/><circle cx="55" cy="195" r="70" fill="#000" opacity=".18"/><rect x="150" y="45" width="100" height="100" rx="26" fill="#0b0b12" opacity=".88"/><text x="200" y="112" text-anchor="middle" font-family="Arial" font-weight="800" font-size="44" fill="#00A8E1">PV</text><text x="200" y="185" text-anchor="middle" font-family="Arial" font-weight="700" font-size="17" fill="#fff">Prime Video</text></svg></div><div class="st-body"><span class="st-cat">Streaming</span><h3>Prime Video · 1 Month</h3><p>One-month Prime Video package stated by source.</p><div class="st-price">Rs 479</div><a class="st-buy" target="_blank" rel="noopener" href="https://wa.me/923298396162?text=Assalam-o-Alaikum%2C%20I%20want%20to%20order%3A%20Prime%20Video%20%C2%B7%201%20Month.%20Website%20price%3A%20Rs%20479.%20Please%20confirm%20availability%20and%20details.">Order on WhatsApp ↗</a></div></article>
+<article class="st-card"><div class="st-pic"><svg viewBox="0 0 400 220" role="img" aria-label="CapCut Pro"><defs><linearGradient id="g66710" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#171722"/></linearGradient></defs><rect width="400" height="220" fill="url(#g66710)"/><circle cx="330" cy="35" r="90" fill="#ffffff" opacity=".14"/><circle cx="55" cy="195" r="70" fill="#000" opacity=".18"/><rect x="150" y="45" width="100" height="100" rx="26" fill="#0b0b12" opacity=".88"/><text x="200" y="112" text-anchor="middle" font-family="Arial" font-weight="800" font-size="44" fill="#FFFFFF">CC</text><text x="200" y="185" text-anchor="middle" font-family="Arial" font-weight="700" font-size="17" fill="#fff">CapCut Pro</text></svg></div><div class="st-body"><span class="st-cat">Video Editing</span><h3>CapCut Pro</h3><p>Premium video editing plan; 28-day warranty stated by source.</p><div class="st-price">Rs 1,199</div><a class="st-buy" target="_blank" rel="noopener" href="https://wa.me/923298396162?text=Assalam-o-Alaikum%2C%20I%20want%20to%20order%3A%20CapCut%20Pro.%20Website%20price%3A%20Rs%201%2C199.%20Please%20confirm%20availability%20and%20details.">Order on WhatsApp ↗</a></div></article>
+<article class="st-card"><div class="st-pic"><svg viewBox="0 0 400 220" role="img" aria-label="ChatGPT Plus"><defs><linearGradient id="g75574" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10A37F"/><stop offset="1" stop-color="#171722"/></linearGradient></defs><rect width="400" height="220" fill="url(#g75574)"/><circle cx="330" cy="35" r="90" fill="#ffffff" opacity=".14"/><circle cx="55" cy="195" r="70" fill="#000" opacity=".18"/><rect x="150" y="45" width="100" height="100" rx="26" fill="#0b0b12" opacity=".88"/><text x="200" y="112" text-anchor="middle" font-family="Arial" font-weight="800" font-size="44" fill="#10A37F">AI</text><text x="200" y="185" text-anchor="middle" font-family="Arial" font-weight="700" font-size="17" fill="#fff">ChatGPT Plus</text></svg></div><div class="st-body"><span class="st-cat">AI Assistant</span><h3>ChatGPT Plus</h3><p>AI assistant subscription. Confirm access method and plan terms.</p><div class="st-price">Rs 1,800</div><a class="st-buy" target="_blank" rel="noopener" href="https://wa.me/923298396162?text=Assalam-o-Alaikum%2C%20I%20want%20to%20order%3A%20ChatGPT%20Plus.%20Website%20price%3A%20Rs%201%2C800.%20Please%20confirm%20availability%20and%20details.">Order on WhatsApp ↗</a></div></article>
+<article class="st-card"><div class="st-pic"><span class="st-tag">SOLD OUT</span><svg viewBox="0 0 400 220" role="img" aria-label="Gemini Pro"><defs><linearGradient id="g76900" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8AB4F8"/><stop offset="1" stop-color="#171722"/></linearGradient></defs><rect width="400" height="220" fill="url(#g76900)"/><circle cx="330" cy="35" r="90" fill="#ffffff" opacity=".14"/><circle cx="55" cy="195" r="70" fill="#000" opacity=".18"/><rect x="150" y="45" width="100" height="100" rx="26" fill="#0b0b12" opacity=".88"/><text x="200" y="112" text-anchor="middle" font-family="Arial" font-weight="800" font-size="44" fill="#8AB4F8">G</text><text x="200" y="185" text-anchor="middle" font-family="Arial" font-weight="700" font-size="17" fill="#fff">Gemini Pro</text></svg></div><div class="st-body"><span class="st-cat">AI Assistant</span><h3>Gemini Pro</h3><p>18-month access stated by source. Currently sold out.</p><div class="st-price">Rs 1,199</div><span class="st-buy sold">Currently unavailable</span></div></article>
+<article class="st-card"><div class="st-pic"><svg viewBox="0 0 400 220" role="img" aria-label="Canva Owner Panel"><defs><linearGradient id="g49350" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00C4CC"/><stop offset="1" stop-color="#171722"/></linearGradient></defs><rect width="400" height="220" fill="url(#g49350)"/><circle cx="330" cy="35" r="90" fill="#ffffff" opacity=".14"/><circle cx="55" cy="195" r="70" fill="#000" opacity=".18"/><rect x="150" y="45" width="100" height="100" rx="26" fill="#0b0b12" opacity=".88"/><text x="200" y="112" text-anchor="middle" font-family="Arial" font-weight="800" font-size="44" fill="#00C4CC">CP</text><text x="200" y="185" text-anchor="middle" font-family="Arial" font-weight="700" font-size="17" fill="#fff">Canva Owner Panel</text></svg></div><div class="st-body"><span class="st-cat">Design Panel</span><h3>Canva Owner Panel</h3><p>Owner panel listing with email activation stated by source.</p><div class="st-price">Rs 5,400</div><a class="st-buy" target="_blank" rel="noopener" href="https://wa.me/923298396162?text=Assalam-o-Alaikum%2C%20I%20want%20to%20order%3A%20Canva%20Owner%20Panel.%20Website%20price%3A%20Rs%205%2C400.%20Please%20confirm%20availability%20and%20details.">Order on WhatsApp ↗</a></div></article>
+</div>
+
+  </section>
+
+
   <section id="how">
     <div class="sec-head" data-build>
       <div class="mono">How it works</div>
@@ -269,7 +354,7 @@ footer { border-top: 1px solid var(--line); padding-block: 26px 40px; display: f
     </div>
   </section>
 
-  <section id="paypal">
+  <section id="paypal" style="display:none">
     <div class="sec-head" data-build>
       <div class="mono">Now available</div>
       <h2>PayPal service</h2>
@@ -768,5 +853,31 @@ var CONTACT = { whatsapp: "https://wa.me/923298396162" };
 })();
 </script>
 <!-- END 3D Double Arrow Custom Cursor -->
+
+<div id="bt-slide-menu" style="max-height:0;overflow:hidden;transition:max-height .35s ease;background:#0b0b12;border-bottom:1px solid #24243a;position:sticky;top:0;z-index:999">
+  <a href="#top" data-bt-view="home" style="display:block;padding:16px 20px;color:#fff;text-decoration:none;border-top:1px solid #1c1c2c">Home</a>
+  <a href="#paypal" data-bt-view="paypal" style="display:block;padding:16px 20px;color:#fff;text-decoration:none;border-top:1px solid #1c1c2c">PayPal Calculator</a>
+  <a href="#social-tools" data-bt-view="social" style="display:block;padding:16px 20px;color:#fff;text-decoration:none;border-top:1px solid #1c1c2c">Social Media Tools Services</a>
+</div>
+<script>
+(function(){
+ var btn=document.getElementById('bt-menu-btn'),menu=document.getElementById('bt-slide-menu'),pay=document.getElementById('paypal');
+ // move menu right after nav
+ var nav=document.querySelector('nav'); if(nav&&menu) nav.after(menu);
+ function close(){menu.style.maxHeight='0';btn.textContent='☰';btn.setAttribute('aria-expanded','false');}
+ btn.addEventListener('click',function(){
+   var open=menu.style.maxHeight&&menu.style.maxHeight!=='0px';
+   if(open){close();}else{menu.style.maxHeight='220px';btn.textContent='✕';btn.setAttribute('aria-expanded','true');}
+ });
+ menu.querySelectorAll('a').forEach(function(a){
+   a.addEventListener('click',function(e){
+     var v=a.getAttribute('data-bt-view'); close();
+     if(v==='paypal'){e.preventDefault();pay.style.display='';pay.scrollIntoView({behavior:'smooth'});}
+     else if(v==='home'){pay.style.display='none';}
+     else if(v==='social'){pay.style.display='none';}
+   });
+ });
+})();
+</script>
 </body>
 </html>
